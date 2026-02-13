@@ -1,5 +1,13 @@
 {
   "extends": "@repo/tsconfig/web.json",
-  "include": ["src"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/hooks/*": ["./src/hooks/*"]
+    }
+  },
+  "include": ["src", "tests"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
