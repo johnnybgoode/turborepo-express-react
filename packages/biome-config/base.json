@@ -6,7 +6,7 @@
     "ignoreUnknown": false,
     "includes": ["**", "!coverage", "!dist", "!.turbo"]
   },
-  "formatter": { "enabled": true, "indentStyle": "space" },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineEnding": "lf" },
   "linter": {
     "enabled": true,
     "rules": {
@@ -97,7 +97,6 @@
         "rules": {
           "complexity": { "noArguments": "error" },
           "correctness": {
-            "noConstAssign": "off",
             "noGlobalObjectCalls": "off",
             "noInvalidBuiltinInstantiation": "off",
             "noInvalidConstructorSuper": "off",

@@ -11,12 +11,10 @@
     },
     "enabled": true
   },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 80,
-    "lineEnding": "lf"
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   },
   "javascript": {
     "formatter": {
@@ -32,6 +30,7 @@
     "domains": {
       "project": "all",
       "react": "all",
+      "tailwind": "recommended",
       "test": "all"
     },
     "enabled": true,
@@ -64,6 +63,14 @@
         "noUnsafeOptionalChaining": "error",
         "noUnusedLabels": "error",
         "noUnusedImports": "error",
+        "useExhaustiveDependencies": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useHookAtTopLevel": "error",
+        "useImageSize": "off",
+        "useImportExtensions": "off",
+        "useJsxKeyInIterable": "error",
         "noUnusedPrivateClassMembers": "error",
         "noUnusedVariables": "error",
         "useIsNan": "error",
@@ -71,14 +78,37 @@
         "useValidTypeof": "error",
         "useYield": "error"
       },
+      "nursery": {
+        "useSortedClasses": {
+          "level": "warn",
+          "fix": "safe"
+        }
+      },
       "style": {
         "noCommonJs": "error",
+        "noMagicNumbers": "off",
         "noNamespace": "error",
+        "noNonNullAssertion": "off",
+        "useExportsLast": "off",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "requireAscii": true,
+            "filenameCases": ["camelCase", "kebab-case", "PascalCase"]
+          }
+        },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
         "useBlockStatements": "off"
       },
+      "performance": {
+        "noImgElement": "off",
+        "noNamespaceImport": "off",
+        "useSolidForComponent": "off"
+      },
       "suspicious": {
+        "noArrayIndexKey": "off",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noClassAssign": "error",
@@ -103,9 +133,11 @@
         "noMisleadingInstantiator": "error",
         "noNonNullAssertedOptionalChain": "error",
         "noPrototypeBuiltins": "error",
+        "noReactSpecificProps": "off",
         "noRedeclare": "error",
         "noShadowRestrictedNames": "error",
         "noSparseArray": "error",
+        "noUnknownAtRules": "off",
         "noUnsafeDeclarationMerging": "error",
         "noUnsafeNegation": "error",
         "noUselessRegexBackrefs": "error",
@@ -117,58 +149,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/*"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "useExhaustiveDependencies": {
-              "level": "error",
-              "fix": "safe"
-            },
-            "useHookAtTopLevel": "error",
-            "useImageSize": "off",
-            "useImportExtensions": "off",
-            "useJsxKeyInIterable": "error"
-          },
-          "suspicious": {
-            "noArrayIndexKey": "off",
-            "noReactSpecificProps": "off",
-            "noUnknownAtRules": "off"
-          },
-          "performance": {
-            "noImgElement": "off",
-            "noNamespaceImport": "off",
-            "useSolidForComponent": "off"
-          },
-          "style": {
-            "noMagicNumbers": "off",
-            "noNonNullAssertion": "off",
-            "useExportsLast": "off",
-            "useBlockStatements": "off",
-            "useFilenamingConvention": {
-              "level": "error",
-              "options": {
-                "strictCase": false,
-                "requireAscii": true,
-                "filenameCases": ["camelCase", "kebab-case", "PascalCase"]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["api/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noDefaultExport": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["vite.config.ts"],
+      "includes": ["vite.config.ts", "vitest.config.ts"],
       "linter": {
         "rules": {
           "correctness": {
@@ -182,7 +163,7 @@
       }
     },
     {
-      "includes": ["src/**/*.test.tsx"],
+      "includes": ["**/*.test.ts", "**/*.test.tsx"],
       "linter": {
         "rules": {
           "performance": {
